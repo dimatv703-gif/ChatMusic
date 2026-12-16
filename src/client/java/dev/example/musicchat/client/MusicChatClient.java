@@ -1,4 +1,3 @@
-
 package dev.example.musicchat.client;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -26,7 +25,6 @@ public class MusicChatClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-
         openMenu = KeyBindingHelper.registerKeyBinding(
             new KeyMapping(
                 "key.music_chat.open_menu",
@@ -125,7 +123,6 @@ public class MusicChatClient implements ClientModInitializer {
         }
 
         static void tick(Minecraft client) {
-
             if (!running || paused) return;
 
             if (client.player == null || client.getConnection() == null) {
@@ -174,7 +171,6 @@ public class MusicChatClient implements ClientModInitializer {
 
         @Override
         protected void init() {
-
             MusicPlayer.refreshFiles();
 
             if (!MusicPlayer.selectedFile.isEmpty()) {
@@ -302,7 +298,8 @@ public class MusicChatClient implements ClientModInitializer {
             int mouseY,
             float delta
         ) {
-            renderBackgroundTexture(matrices);
+            graphics.fill(0, 0, width, height, 0xE0101010);
+
             super.render(graphics, mouseX, mouseY, delta);
 
             graphics.drawCenteredString(
