@@ -302,7 +302,7 @@ public class MusicChatClient implements ClientModInitializer {
             int mouseY,
             float delta
         ) {
-            renderBackground(graphics, mouseX, mouseY, delta);
+            renderBackgroundTexture(context);
             super.render(graphics, mouseX, mouseY, delta);
 
             graphics.drawCenteredString(
