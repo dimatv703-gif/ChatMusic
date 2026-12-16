@@ -1,38 +1,22 @@
 {
-	"schemaVersion": 1,
-	"id": "music-chat",
-	"version": "${version}",
-	"name": "Music-chat",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/music-chat/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"dev.example.musicchat.MusicChat"
-		],
-		"client": [
-			"dev.example.musicchat.client.MusicChatClient"
-		]
-	},
-	"mixins": [
-		"music-chat.mixins.json",
-		{
-			"config": "music-chat.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.21.11",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "music-chat",
+  "version": "${version}",
+  "name": "Music Chat",
+  "description": "Text file music player for Minecraft chat",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dev.example.musicchat.MusicChat"
+    ],
+    "client": [
+      "dev.example.musicchat.client.MusicChatClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }
