@@ -1,3 +1,4 @@
+
 package dev.example.musicchat.client;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -54,11 +55,16 @@ public class MusicChatClient implements ClientModInitializer {
         static String selectedFile = "";
 
         static int lineIndex = 0;
+        static int intervalSeconds = 6;
         static int timer = 120;
 
         static boolean running = false;
         static boolean paused = false;
         static boolean global = false;
+
+        static int intervalTicks() {
+            return intervalSeconds * 20;
+        }
 
         static void refreshFiles() {
             try {
@@ -98,7 +104,7 @@ public class MusicChatClient implements ClientModInitializer {
 
                 selectedFile = name;
                 lineIndex = 0;
-                timer = 120;
+                timer = intervalTicks();
 
                 return true;
 
@@ -112,14 +118,14 @@ public class MusicChatClient implements ClientModInitializer {
 
             running = true;
             paused = false;
-            timer = 120;
+            timer = intervalTicks();
         }
 
         static void stop() {
             running = false;
             paused = false;
             lineIndex = 0;
-            timer = 120;
+            timer = intervalTicks();
         }
 
         static void tick(Minecraft client) {
@@ -133,7 +139,7 @@ public class MusicChatClient implements ClientModInitializer {
 
             if (timer > 0) return;
 
-            timer = 120;
+            timer = intervalTicks();
 
             if (lineIndex >= lines.size()) {
                 stop();
@@ -164,6 +170,7 @@ public class MusicChatClient implements ClientModInitializer {
         Button fileButton;
         Button modeButton;
         Button pauseButton;
+        Button intervalButton;
 
         MusicScreen() {
             super(Component.literal("Music Chat"));
@@ -222,15 +229,41 @@ public class MusicChatClient implements ClientModInitializer {
             );
 
             addRenderableWidget(
+                Button.builder(Component.literal("−"), b -> {
+                    MusicPlayer.intervalSeconds = Math.max(
+                        1, MusicPlayer.intervalSeconds - 1
+                    );
+                    refreshLabels();
+                }).bounds(x, 155, 45, 22).build()
+            );
+
+            intervalButton = addRenderableWidget(
+                Button.builder(
+                    Component.literal(intervalName()),
+                    b -> {}
+                ).bounds(x + 50, 155, 120, 22).build()
+            );
+
+            addRenderableWidget(
+                Button.builder(Component.literal("+"), b -> {
+                    MusicPlayer.intervalSeconds = Math.min(
+                        60, MusicPlayer.intervalSeconds + 1
+                    );
+                    refreshLabels();
+                }).bounds(x + 175, 155, 45, 22).build()
+            );
+
+            addRenderableWidget(
                 Button.builder(Component.literal("СТАРТ"), b -> {
                     if (!MusicPlayer.files.isEmpty()) {
                         if (MusicPlayer.load(
                             MusicPlayer.files.get(selected)
                         )) {
                             MusicPlayer.start();
+                            refreshLabels();
                         }
                     }
-                }).bounds(x, 160, 68, 22).build()
+                }).bounds(x, 190, 68, 22).build()
             );
 
             pauseButton = addRenderableWidget(
@@ -242,14 +275,14 @@ public class MusicChatClient implements ClientModInitializer {
                             refreshLabels();
                         }
                     }
-                ).bounds(x + 76, 160, 68, 22).build()
+                ).bounds(x + 76, 190, 68, 22).build()
             );
 
             addRenderableWidget(
                 Button.builder(Component.literal("СТОП"), b -> {
                     MusicPlayer.stop();
                     refreshLabels();
-                }).bounds(x + 152, 160, 68, 22).build()
+                }).bounds(x + 152, 190, 68, 22).build()
             );
 
             addRenderableWidget(
@@ -257,13 +290,13 @@ public class MusicChatClient implements ClientModInitializer {
                     MusicPlayer.refreshFiles();
                     selected = 0;
                     refreshLabels();
-                }).bounds(x, 195, 220, 20).build()
+                }).bounds(x, 225, 220, 20).build()
             );
 
             addRenderableWidget(
                 Button.builder(Component.literal("Закрыть"), b -> {
                     Minecraft.getInstance().setScreen(null);
-                }).bounds(x + 60, 230, 100, 20).build()
+                }).bounds(x + 60, 255, 100, 20).build()
             );
         }
 
@@ -285,10 +318,15 @@ public class MusicChatClient implements ClientModInitializer {
             return MusicPlayer.paused ? "ДАЛЕЕ" : "ПАУЗА";
         }
 
+        String intervalName() {
+            return "Интервал: " + MusicPlayer.intervalSeconds + " сек.";
+        }
+
         void refreshLabels() {
             fileButton.setMessage(Component.literal(fileName()));
             modeButton.setMessage(Component.literal(modeName()));
             pauseButton.setMessage(Component.literal(pauseName()));
+            intervalButton.setMessage(Component.literal(intervalName()));
         }
 
         @Override
@@ -321,7 +359,7 @@ public class MusicChatClient implements ClientModInitializer {
                 font,
                 "Строка: " + MusicPlayer.lineIndex
                     + " / " + MusicPlayer.lines.size(),
-                width / 2, 265, 0xCCCCCC
+                width / 2, 280, 0xCCCCCC
             );
         }
 
@@ -330,4 +368,4 @@ public class MusicChatClient implements ClientModInitializer {
             return false;
         }
     }
-        }
+}
