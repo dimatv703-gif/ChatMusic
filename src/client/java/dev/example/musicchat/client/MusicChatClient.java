@@ -54,7 +54,7 @@ public class MusicChatClient implements ClientModInitializer {
         static String selectedFile = "";
 
         static int lineIndex = 0;
-        static int timer = 100;
+        static int timer = 120;
 
         static boolean running = false;
         static boolean paused = false;
@@ -98,7 +98,7 @@ public class MusicChatClient implements ClientModInitializer {
 
                 selectedFile = name;
                 lineIndex = 0;
-                timer = 100;
+                timer = 120;
 
                 return true;
 
@@ -112,14 +112,14 @@ public class MusicChatClient implements ClientModInitializer {
 
             running = true;
             paused = false;
-            timer = 100;
+            timer = 120;
         }
 
         static void stop() {
             running = false;
             paused = false;
             lineIndex = 0;
-            timer = 100;
+            timer = 120;
         }
 
         static void tick(Minecraft client) {
@@ -133,7 +133,7 @@ public class MusicChatClient implements ClientModInitializer {
 
             if (timer > 0) return;
 
-            timer = 100;
+            timer = 120;
 
             if (lineIndex >= lines.size()) {
                 stop();
@@ -330,4 +330,4 @@ public class MusicChatClient implements ClientModInitializer {
             return false;
         }
     }
-}
+        }
